@@ -66,8 +66,6 @@ small.nt{display:block;color:var(--mut);line-height:1.8;margin:16px 4px 0;font-s
 </style>
 </head>
 <body>
-<div class="top"><h1><span id="ht">opus</span><i>.</i></h1><div class="av">a</div></div>
-<div class="steps"><i></i><i></i><i></i><i></i></div>
 <p class="sub">حوّل ميكرون الوصفة إلى إعداد مطحنتك</p>
 <div class="gs" id="gs"></div>
 <div class="card">
@@ -161,7 +159,7 @@ function renderR(){
  });
 }
 $('sb').onclick=function(){var v=parseFloat(inp.value);if(isNaN(v)){inp.focus();window.scrollTo({top:0,behavior:'smooth'});return;}var f=parseFloat($('fs').value);recs.unshift({n:$('nm').value.trim()||'وصفة',m:v,f:isNaN(f)?null:f,g:gk});sv('opusRecipes',recs);renderR();$('nm').value='';};
-function setG(k){gk=k;G=GS[k];try{localStorage.setItem('opusG',k);}catch(e){}mkS();buildT();cal=ld(ck());$('ht').textContent=G.t;$('ol').textContent=G.lab;$('g1').textContent=G.min+' ناعم';$('g2').textContent='خشن '+G.max;var z=$('zn');z.style.left=(480-G.min)/(G.max-G.min)*100+'%';z.style.width=290/(G.max-G.min)*100+'%';$('nt').textContent=G.note;[].forEach.call($('gs').children,function(c){c.classList.toggle('on',c.dataset.k===k);});info();go();renderR();}
+function setG(k){gk=k;G=GS[k];try{localStorage.setItem('opusG',k);}catch(e){}mkS();buildT();cal=ld(ck());$('ol').textContent=G.lab;$('g1').textContent=G.min+' ناعم';$('g2').textContent='خشن '+G.max;var z=$('zn');z.style.left=(480-G.min)/(G.max-G.min)*100+'%';z.style.width=290/(G.max-G.min)*100+'%';$('nt').textContent=G.note;[].forEach.call($('gs').children,function(c){c.classList.toggle('on',c.dataset.k===k);});info();go();renderR();}
 Object.keys(GS).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=k;b.textContent=GS[k].n;b.onclick=function(){setG(k);};$('gs').appendChild(b);});
 var q='opus';try{q=localStorage.getItem('opusG')||'opus';}catch(e){}
 setG(GS[q]?q:'opus');show();
