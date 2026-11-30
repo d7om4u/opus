@@ -3,14 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Opus">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>محوّل Opus</title>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#150F0C;--card:#241811;--c2:#2D1F17;--line:#3B2A20;--fg:#F1E6D8;--mut:#A89480;--gold:#C6934F;--ong:#2B1B12;--hi:#3A281D;--bar:#5B4130;--v60:#C6934F;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F4EEE6;--card:#FFFBF5;--c2:#F0E7DB;--line:#E5D8C6;--fg:#2B1B12;--mut:#7A6552;--hi:#F3E0C6;--bar:#DCC3A0;--v60:#B07A3E;color-scheme:light}}
 :root[data-theme="light"]{--bg:#F4EEE6;--card:#FFFBF5;--c2:#F0E7DB;--line:#E5D8C6;--fg:#2B1B12;--mut:#7A6552;--hi:#F3E0C6;--bar:#DCC3A0;--v60:#B07A3E;color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:'Readex Pro',system-ui,sans-serif;padding:22px 18px 48px;max-width:520px;margin-inline:auto;font-weight:400}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;padding:22px 18px 120px;max-width:520px;margin-inline:auto;font-weight:400}
 .top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 14px}
 h1{font-size:30px;margin:0;font-weight:600;letter-spacing:-.3px}h1 i{color:var(--gold);font-style:normal}
 .av{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);font-weight:600}
@@ -19,10 +25,10 @@ h1{font-size:30px;margin:0;font-weight:600;letter-spacing:-.3px}h1 i{color:var(-
 .card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px}
 .lb{font-size:14px;color:var(--mut);margin:0 2px 8px;display:block}
 .field{display:flex;align-items:center;gap:10px;background:var(--c2);border:1px solid var(--line);border-radius:20px;padding:4px 18px}
-.field input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:600 36px 'Readex Pro',sans-serif;padding:8px 0}
+.field input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:600 36px 'IBM Plex Sans Arabic',sans-serif;padding:8px 0}
 .field span{color:var(--mut)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chip{border:1px solid var(--line);background:var(--c2);color:var(--fg);border-radius:999px;padding:0 16px;min-height:44px;font:500 15px 'Readex Pro',sans-serif;cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--c2);color:var(--fg);border-radius:999px;padding:0 16px;min-height:44px;font:500 15px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
 .chip.on{background:var(--gold);color:var(--ong);border-color:var(--gold)}
 .out{display:flex;align-items:flex-end;justify-content:space-between;margin:22px 0 4px}
 .out .l{color:var(--mut);font-size:14px}.out .n{font-size:84px;font-weight:600;line-height:1;color:var(--gold)}
@@ -36,21 +42,21 @@ h2{font-size:18px;margin:30px 4px 12px;font-weight:600}
 .tt{font-size:14px;color:var(--mut);margin:0 2px 8px}
 .st{display:flex;align-items:center;justify-content:space-between;background:var(--c2);border:1px solid var(--line);border-radius:18px;padding:5px;margin-bottom:8px}
 .st b{font-size:24px;font-weight:600;min-width:44px;text-align:center}.st small{font-size:11px;color:var(--mut);display:block;font-weight:400}
-.st button{width:44px;height:44px;border-radius:14px;border:0;background:var(--card);color:var(--gold);font:500 24px 'Readex Pro',sans-serif;cursor:pointer}
-.btn{min-height:54px;border:0;border-radius:28px;background:var(--gold);color:var(--ong);font:600 16px 'Readex Pro',sans-serif;padding:0 24px;cursor:pointer}
+.st button{width:44px;height:44px;border-radius:14px;border:0;background:var(--card);color:var(--gold);font:500 24px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+.btn{min-height:54px;border:0;border-radius:28px;background:var(--gold);color:var(--ong);font:600 16px 'IBM Plex Sans Arabic',sans-serif;padding:0 24px;cursor:pointer}
 .btn.g{background:none;border:1px solid var(--line);color:var(--fg);font-weight:500}
 .dr{background:var(--c2);border-radius:18px;padding:14px 16px;line-height:1.8;margin:6px 0 14px;font-weight:500;min-height:54px}
 .dr em{font-style:normal;color:var(--gold);font-size:26px;font-weight:600}
 .ci{font-size:13px;color:var(--mut);margin:10px 2px;line-height:1.8}
-input.in{width:100%;min-height:54px;border-radius:18px;border:1px solid var(--line);background:var(--c2);color:var(--fg);font:500 17px 'Readex Pro',sans-serif;padding:0 16px}
+input.in{width:100%;min-height:54px;border-radius:18px;border:1px solid var(--line);background:var(--c2);color:var(--fg);font:500 17px 'IBM Plex Sans Arabic',sans-serif;padding:0 16px}
 .sv{display:flex;gap:8px;margin-bottom:10px}.sv input{flex:1}
 .rec{display:flex;background:var(--card);border:1px solid var(--line);border-radius:22px;margin-bottom:8px;overflow:hidden}
 .rec .bag{flex:none;width:68px;border:0;border-inline-end:1px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center}
-.rec .go{flex:1;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;color:var(--fg);font:500 16px 'Readex Pro',sans-serif;padding:0 18px;cursor:pointer;text-align:start}
+.rec .go{flex:1;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;color:var(--fg);font:500 16px 'IBM Plex Sans Arabic',sans-serif;padding:0 18px;cursor:pointer;text-align:start}
 .rec .go em{font-style:normal;color:var(--gold);font-size:14px;white-space:nowrap}
 .rec .del{width:54px;border:0;border-inline-start:1px solid var(--line);background:none;color:var(--mut);font-size:20px;cursor:pointer}
-.sw{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.sw button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}.sw button.on{outline:3px solid var(--fg);outline-offset:2px}.sw .au{width:auto;border-radius:999px;padding:0 16px;background:var(--gold);color:var(--ong);font:500 14px 'Readex Pro',sans-serif;border:0}.bg{flex:none;width:34px;height:42px}
-select.in{width:100%;min-height:54px;border-radius:18px;border:1px solid var(--line);background:var(--c2);color:var(--fg);font:500 16px 'Readex Pro',sans-serif;padding:0 12px}.sv select{flex:1;min-width:0}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.sw button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}.sw button.on{outline:3px solid var(--fg);outline-offset:2px}.sw .au{width:auto;border-radius:999px;padding:0 16px;background:var(--gold);color:var(--ong);font:500 14px 'IBM Plex Sans Arabic',sans-serif;border:0}.bg{flex:none;width:34px;height:42px}
+select.in{width:100%;min-height:54px;border-radius:18px;border:1px solid var(--line);background:var(--c2);color:var(--fg);font:500 16px 'IBM Plex Sans Arabic',sans-serif;padding:0 12px}.sv select{flex:1;min-width:0}
 .empty{color:var(--mut);font-size:14px;line-height:1.8;margin:4px 4px}
 .wrap{max-height:52vh;overflow-y:auto;border-radius:24px;border:1px solid var(--line);background:var(--card)}
 table{width:100%;border-collapse:collapse}
@@ -59,10 +65,13 @@ td{padding:11px 16px;border-bottom:1px solid var(--line);font-size:16px;font-wei
 td.b{width:42%}.bar{height:8px;border-radius:4px;background:var(--bar)}tr.v .bar{background:var(--v60);opacity:.7}
 tr.hi td{background:var(--hi);color:var(--gold)}tr.hi .bar{background:var(--gold);opacity:1}
 .gw{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px}.gs{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}.gi{flex:none;width:104px;height:104px;border-radius:28px;background:var(--c2);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold)}.gi svg{width:64px;height:64px}
+.tb{position:fixed;left:0;right:0;bottom:0;margin-inline:auto;max-width:520px;display:flex;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:10}.tb button{flex:1;background:none;border:0;color:var(--mut);font:500 12px 'IBM Plex Sans Arabic',sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:52px;cursor:pointer}.tb button.on{color:var(--gold)}.tb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+section[hidden]{display:none}
 small.nt{display:block;color:var(--mut);line-height:1.8;margin:16px 4px 0;font-size:13px}
 </style>
 </head>
 <body>
+<section data-t="a">
 <p class="sub">حوّل ميكرون الوصفة إلى إعداد مطحنتك</p>
 <div class="gw"><div class="gs" id="gs"></div><div class="gi" id="gi" aria-hidden="true"></div></div>
 <div class="card">
@@ -74,7 +83,10 @@ small.nt{display:block;color:var(--mut);line-height:1.8;margin:16px 4px 0;font-s
 <div class="gl"><span id="g1">230 ناعم</span><span>نطاق V60</span><span id="g2">خشن 1160</span></div>
 </div>
 
+</section>
+<section data-t="b" hidden>
 <h2>بعد الطحن: صحّح</h2>
+<p class="sub" id="curl"></p>
 <div class="card">
 <p class="tt">زمن جفاف السرير عندك</p>
 <div class="two">
@@ -94,6 +106,8 @@ small.nt{display:block;color:var(--mut);line-height:1.8;margin:16px 4px 0;font-s
 <button class="btn g" id="rs" type="button" style="min-height:44px;font-size:14px">مسح المعايرة</button>
 </div>
 
+</section>
+<section data-t="c" hidden>
 <h2>وصفاتي</h2>
 <div class="sv"><input class="in" id="nm" type="text" placeholder="اسم المحصول، مثال: سيدامو بومبي" aria-label="اسم المحصول"></div>
 <div class="sv"><input class="in" id="mr" type="text" placeholder="المحمصة" aria-label="المحمصة"><select class="in" id="mpr" aria-label="المعالجة"><option value="">المعالجة</option><option>طبيعية</option><option>مغسولة</option><option>هاني</option><option>تخمير لاهوائي</option></select></div>
@@ -102,9 +116,13 @@ small.nt{display:block;color:var(--mut);line-height:1.8;margin:16px 4px 0;font-s
 <button class="btn" id="sb" type="button" style="width:100%;margin-bottom:12px">حفظ الوصفة</button>
 <div id="rl"></div>
 
+</section>
+<section data-t="d" hidden>
 <h2>الجدول الأساسي</h2>
 <div class="wrap"><table><thead><tr><th>الإعداد</th><th>µm</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
 <small class="nt" id="nt"></small>
+</section>
+<nav class="tb" id="tb2" aria-label="التنقل"><button type="button" data-t="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>محوّل</button><button type="button" data-t="b"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>تصحيح</button><button type="button" data-t="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3-5 3z"/></svg>وصفاتي</button><button type="button" data-t="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>الجدول</button></nav>
 <script>
 var $=function(x){return document.getElementById(x);},S=[],gk='opus',G;
 var GS={opus:{t:'opus',n:'Opus',lab:'اضبط على',a:1,b:11,st:.25,mp:93,m0:230,min:230,max:1160,note:'الجدول تقريبي (1 إلى 11 تقابل 230 إلى 1160 مايكرون). كل ما سجّلت إعدادك النهائي تتحسن الأرقام على مطحنتك. قاعدة التصحيح تقريبية: كل 15 ثانية ≈ ربع رقم. هذا لـ Opus الأول. البيانات في متصفح جوالك فقط.'},cmd:{t:'comandante x25',n:'Comandante X25',lab:'اضبط على نقرة',a:0,b:36,st:1,mp:30,m0:0,min:0,max:1090,note:'تقريبي: كل نقرة ≈ 30 مايكرون من الصفر، والنطاق نحو 1090 مايكرون (حسب جداول منشورة لـ C40 وX25، نفس النقرات). الصفر: افرغ المطحنة وشدّ لين تلمس الرحى، وعدّ منها؛ إذا صفرك مختلف تنزاح الأرقام فسجّل معايرتك. قاعدة التصحيح تقريبية: كل 19 ثانية ≈ نقرة.'},red:{t:'comandante x25',n:'Comandante X25 Red Clix',lab:'اضبط على نقرة',a:0,b:72,st:1,mp:15,m0:0,min:0,max:1090,note:'مع Red Clix كل نقرة ≈ 15 مايكرون (ضعف عدد نقرات C40)، والصفر هو نفسه. الأرقام تقريبية وتتحسن بالمعايرة. قاعدة التصحيح: كل 10 ثواني ≈ نقرة.'}};
@@ -129,8 +147,8 @@ function go(){
  if(last){last.classList.remove('hi');last=null;}
  var v=parseFloat(inp.value),n=$('n'),r=$('r'),mk=$('mk');
  [].forEach.call($('ch').children,function(c){c.classList.toggle('on',parseFloat(c.textContent)===v);});
- if(isNaN(v)){n.textContent='–';r.innerHTML='اكتب رقم<br>أو اختر من الأعلى';mk.style.display='none';curS=null;corr();return;}
- var b=near(v);curS=cs(v);n.textContent=fm(curS);
+ if(isNaN(v)){$('curl').textContent='';n.textContent='–';r.innerHTML='اكتب رقم<br>أو اختر من الأعلى';mk.style.display='none';curS=null;corr();return;}
+ var b=near(v);curS=cs(v);n.textContent=fm(curS);$('curl').textContent='الطحنة الحالية: '+fm(curS)+' · '+b.m+' µm';
  r.innerHTML='الحجم الفعلي<br><b>'+b.m+' µm</b>'+((v<G.min||v>G.max)?'<br>خارج النطاق':'')+(G.fm?'<br>'+curS+' نقرة':'')+(curS!==b.s?'<br>الجدول: '+fm(b.s):'');
  mk.style.display='block';mk.style.left=Math.max(0,Math.min(100,(v-G.min)/(G.max-G.min)*100))+'%';
  last=$('r'+b.s);last.classList.add('hi');last.scrollIntoView({block:'nearest'});corr();
@@ -140,7 +158,7 @@ function show(){['dt','tg'].forEach(function(k){var t=T[k]===null?T.tg:T[k];$(k+
 function corr(){
  var d=$('dr'),a=T.dt,g=T.tg;
  if(a===null){d.textContent='حرّك الأزرار لزمن الجفاف وأقول لك كم تعدّل.';return;}
- if(curS===null){d.textContent='اكتب المايكرون فوق أول.';return;}
+ if(curS===null){d.textContent='اكتب المايكرون في تبويب محوّل أول.';return;}
  var df=a-g;
  if(Math.abs(df)<=14){d.innerHTML='مضبوط. ثبّت على <em>'+fm(curS)+'</em>';return;}
  var k=Math.max(1,Math.round(Math.abs(df)/G.sp)),ns=Math.max(G.a,Math.min(G.b,curS+(df>0?1:-1)*k*G.st));
@@ -148,7 +166,7 @@ function corr(){
  $('us').onclick=function(){$('fs').value=ns;};
 }
 inp.addEventListener('input',go);
-$('cb').onclick=function(){var v=parseFloat(inp.value),f=parseFloat($('fs').value);if(isNaN(v)){inp.focus();window.scrollTo({top:0,behavior:'smooth'});return;}if(isNaN(f)){$('fs').focus();return;}cal.push({m:v,f:f});if(cal.length>20)cal.shift();sv(ck(),cal);info();go();$('fs').value='';};
+$('cb').onclick=function(){var v=parseFloat(inp.value),f=parseFloat($('fs').value);if(isNaN(v)){tab('a');inp.focus();window.scrollTo({top:0,behavior:'smooth'});return;}if(isNaN(f)){$('fs').focus();return;}cal.push({m:v,f:f});if(cal.length>20)cal.shift();sv(ck(),cal);info();go();$('fs').value='';};
 $('rs').onclick=function(){cal=[];sv(ck(),cal);info();go();renderR();};
 var PAL=['#CFA84E','#4569A0','#44694F','#A96A52','#725C98','#C0935B','#607D8B','#262321','#A08865','#E3DFD8','#A33F3F','#C98A9C'],curC=null;
 function auto(n){var h=0;for(var j=0;j<n.length;j++)h=(h*31+n.charCodeAt(j))>>>0;return PAL[h%PAL.length];}
@@ -162,17 +180,21 @@ function renderR(){
   var g=document.createElement('button');g.type='button';g.className='go';
   var a=document.createElement('span');a.style.cssText='display:flex;align-items:center;gap:12px';a.innerHTML=bag(r.c||auto(r.n));var tn=document.createElement('span');tn.textContent=r.n;if(r.r||r.p){var u=document.createElement('small');u.style.cssText='display:block;font-size:13px;color:var(--mut);font-weight:400;margin-top:2px';u.textContent=[r.r,r.p].filter(Boolean).join(' · ');tn.appendChild(u);}a.appendChild(tn);
   var e=document.createElement('em');e.textContent=fm((r.g||'opus')===gk&&r.f?r.f:cs(r.m))+' · '+r.m+' µm';
-  g.appendChild(a);g.appendChild(e);g.onclick=function(){inp.value=r.m;go();window.scrollTo({top:0,behavior:'smooth'});};
+  g.appendChild(a);g.appendChild(e);g.onclick=function(){inp.value=r.m;go();tab('a');};
   var x=document.createElement('button');x.type='button';x.className='del';x.setAttribute('aria-label','حذف');x.textContent='×';
   x.onclick=function(){recs.splice(i,1);sv('opusRecipes',recs);renderR();};
   d.appendChild(g);d.appendChild(x);rl.appendChild(d);
  });
 }
-$('sb').onclick=function(){var v=parseFloat(inp.value);if(isNaN(v)){inp.focus();window.scrollTo({top:0,behavior:'smooth'});return;}var f=parseFloat($('fs').value);recs.unshift({n:$('nm').value.trim()||'وصفة',m:v,f:isNaN(f)?null:f,g:gk,c:curC,r:$('mr').value.trim(),p:$('mpr').value});sv('opusRecipes',recs);renderR();$('nm').value='';$('mr').value='';$('mpr').value='';};
+$('sb').onclick=function(){var v=parseFloat(inp.value);if(isNaN(v)){tab('a');inp.focus();window.scrollTo({top:0,behavior:'smooth'});return;}var f=parseFloat($('fs').value);recs.unshift({n:$('nm').value.trim()||'وصفة',m:v,f:isNaN(f)?null:f,g:gk,c:curC,r:$('mr').value.trim(),p:$('mpr').value});sv('opusRecipes',recs);renderR();$('nm').value='';$('mr').value='';$('mpr').value='';};
 function setG(k){gk=k;G=GS[k];try{localStorage.setItem('opusG',k);}catch(e){}mkS();buildT();cal=ld(ck());$('ol').textContent=G.lab;$('gi').innerHTML=GI[k];var fe=$('fs');fe.min=G.a;fe.max=G.b;fe.step=G.st;fe.placeholder=String(near(619).s);fe.value='';$('g1').textContent=G.min+' ناعم';$('g2').textContent='خشن '+G.max;var z=$('zn');z.style.left=(480-G.min)/(G.max-G.min)*100+'%';z.style.width=290/(G.max-G.min)*100+'%';$('nt').textContent=G.note;[].forEach.call($('gs').children,function(c){c.classList.toggle('on',c.dataset.k===k);});info();go();renderR();}
 Object.keys(GS).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=k;b.textContent=GS[k].n;b.onclick=function(){setG(k);};$('gs').appendChild(b);});
 var q='opus';try{q=localStorage.getItem('opusG')||'opus';}catch(e){}
 setG(GS[q]?q:'opus');show();
+var TS=document.querySelectorAll('section[data-t]'),TB=document.querySelectorAll('#tb2 button');
+function tab(k){[].forEach.call(TS,function(x){x.hidden=x.dataset.t!==k;});[].forEach.call(TB,function(b){b.classList.toggle('on',b.dataset.t===k);});window.scrollTo(0,0);}
+[].forEach.call(TB,function(b){b.onclick=function(){tab(b.dataset.t);};});
+tab('a');
 </script>
 </body>
 </html>
