@@ -61,13 +61,13 @@ th{position:sticky;top:0;background:var(--card);font-size:13px;color:var(--mut);
 td{padding:11px 16px;border-bottom:1px solid var(--line);font-size:16px;font-weight:500}
 td.b{width:42%}.bar{height:8px;border-radius:4px;background:var(--bar)}tr.v .bar{background:var(--v60);opacity:.7}
 tr.hi td{background:var(--hi);color:var(--gold)}tr.hi .bar{background:var(--gold);opacity:1}
-.gs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.gw{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px}.gs{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}.gi{flex:none;width:104px;height:104px;border-radius:28px;background:var(--c2);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold)}.gi svg{width:64px;height:64px}
 small.nt{display:block;color:var(--mut);line-height:1.8;margin:16px 4px 0;font-size:13px}
 </style>
 </head>
 <body>
 <p class="sub">حوّل ميكرون الوصفة إلى إعداد مطحنتك</p>
-<div class="gs" id="gs"></div>
+<div class="gw"><div class="gs" id="gs"></div><div class="gi" id="gi" aria-hidden="true"></div></div>
 <div class="card">
 <label class="lb" for="m">المايكرون في الوصفة</label>
 <div class="field"><input id="m" type="number" inputmode="numeric" placeholder="619" min="230" max="1160"><span>µm</span></div>
@@ -107,8 +107,13 @@ small.nt{display:block;color:var(--mut);line-height:1.8;margin:16px 4px 0;font-s
 <script>
 var $=function(x){return document.getElementById(x);},S=[],gk='opus',G;
 var GS={opus:{t:'opus',n:'Opus',lab:'اضبط على',a:1,b:11,st:.25,mp:93,m0:230,min:230,max:1160,note:'الجدول تقريبي (1 إلى 11 تقابل 230 إلى 1160 مايكرون). كل ما سجّلت إعدادك النهائي تتحسن الأرقام على مطحنتك. قاعدة التصحيح تقريبية: كل 15 ثانية ≈ ربع رقم. هذا لـ Opus الأول. البيانات في متصفح جوالك فقط.'},cmd:{t:'comandante x25',n:'Comandante X25',lab:'اضبط على نقرة',a:0,b:36,st:1,mp:30,m0:0,min:0,max:1090,note:'تقريبي: كل نقرة ≈ 30 مايكرون من الصفر، والنطاق نحو 1090 مايكرون (حسب جداول منشورة لـ C40 وX25، نفس النقرات). الصفر: افرغ المطحنة وشدّ لين تلمس الرحى، وعدّ منها؛ إذا صفرك مختلف تنزاح الأرقام فسجّل معايرتك. قاعدة التصحيح تقريبية: كل 19 ثانية ≈ نقرة.'},red:{t:'comandante x25',n:'Comandante X25 Red Clix',lab:'اضبط على نقرة',a:0,b:72,st:1,mp:15,m0:0,min:0,max:1090,note:'مع Red Clix كل نقرة ≈ 15 مايكرون (ضعف عدد نقرات C40)، والصفر هو نفسه. الأرقام تقريبية وتتحسن بالمعايرة. قاعدة التصحيح: كل 10 ثواني ≈ نقرة.'}};
+GS.kp={t:'k-plus',n:'1Zpresso K-Plus',lab:'اضبط على (دورة.رقم.نقرة)',a:0,b:160,st:1,mp:8.3125,m0:0,min:0,max:1330,fm:function(s){return Math.floor(s/90)+'.'+Math.floor((s%90)/10)+'.'+(s%10);},note:'تقريبي من جداول منشورة: النقرات تُعدّ من الصفر (دورة.رقم.نقرة: 90 نقرة في الدورة، 10 نقرات بين كل رقم). المصنّع يذكر 22 مايكرون لحركة الرحى، لكن حجم الحبيبات الفعلي في الجداول يقارب 8.3 مايكرون لكل نقرة، وهذا اللي اعتمدته. في خانة إعدادي النهائي اكتب عدد النقرات (0.7.5 = 75). قاعدة التصحيح تقريبية: كل 5 ثواني تقريبًا ≈ نقرة.'};
+function fm(s){return G.fm?G.fm(s):s;}
+var SV=function(b){return '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'+b+'</svg>';};
+var CM='<path d="M22 8h22"/><circle cx="46" cy="8" r="3"/><path d="M32 8v6"/><rect x="24" y="14" width="16" height="30" rx="4"/><path d="M24 24h16"/><rect x="22" y="44" width="20" height="14" rx="3"/>';
+var GI={opus:SV('<rect x="18" y="6" width="28" height="11" rx="3"/><rect x="13" y="17" width="38" height="26" rx="5"/><circle cx="32" cy="30" r="5"/><path d="M18 43h28v10a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z"/>'),cmd:SV(CM),red:SV(CM+'<circle cx="48" cy="52" r="4" fill="#D9482B" stroke="none"/>'),kp:SV('<path d="M18 7h26"/><circle cx="46" cy="7" r="3"/><path d="M32 7v5"/><rect x="21" y="12" width="22" height="9" rx="2"/><path d="M26 12v3M30 12v3M34 12v3M38 12v3"/><rect x="24" y="21" width="16" height="21" rx="3"/><rect x="21" y="42" width="22" height="16" rx="4"/>')};
 function mkS(){S=[];for(var v=G.a;v<=G.b+1e-9;v+=G.st){var s=Math.round(v*100)/100;S.push({s:s,m:Math.round(G.m0+(s-G.a)*G.mp)});}G.sp=0.645*G.st*G.mp;}
-function buildT(){var tb=$('tb');tb.textContent='';S.forEach(function(r){var tr=document.createElement('tr');tr.id='r'+r.s;if(r.m>=480&&r.m<=770)tr.className='v';tr.innerHTML='<td>'+r.s+'</td><td>'+r.m+'</td><td class="b"><div class="bar" style="width:'+Math.round((r.m-G.min)/(G.max-G.min)*100)+'%"></div></td>';tb.appendChild(tr);});}
+function buildT(){var tb=$('tb');tb.textContent='';S.forEach(function(r){var tr=document.createElement('tr');tr.id='r'+r.s;if(r.m>=480&&r.m<=770)tr.className='v';tr.innerHTML='<td>'+fm(r.s)+'</td><td>'+r.m+'</td><td class="b"><div class="bar" style="width:'+Math.round((r.m-G.min)/(G.max-G.min)*100)+'%"></div></td>';tb.appendChild(tr);});}
 function ck(){return gk==='opus'?'opusCal':'cal_'+gk;}
 function near(v){var b=S[0];S.forEach(function(x){if(Math.abs(x.m-v)<Math.abs(b.m-v))b=x;});return b;}
 function ld(k){try{return JSON.parse(localStorage.getItem(k)||'[]');}catch(e){return [];}}
@@ -124,8 +129,8 @@ function go(){
  var v=parseFloat(inp.value),n=$('n'),r=$('r'),mk=$('mk');
  [].forEach.call($('ch').children,function(c){c.classList.toggle('on',parseFloat(c.textContent)===v);});
  if(isNaN(v)){n.textContent='–';r.innerHTML='اكتب رقم<br>أو اختر من الأعلى';mk.style.display='none';curS=null;corr();return;}
- var b=near(v);curS=cs(v);n.textContent=curS;
- r.innerHTML='الحجم الفعلي<br><b>'+b.m+' µm</b>'+((v<G.min||v>G.max)?'<br>خارج النطاق':'')+(curS!==b.s?'<br>الجدول: '+b.s:'');
+ var b=near(v);curS=cs(v);n.textContent=fm(curS);
+ r.innerHTML='الحجم الفعلي<br><b>'+b.m+' µm</b>'+((v<G.min||v>G.max)?'<br>خارج النطاق':'')+(G.fm?'<br>'+curS+' نقرة':'')+(curS!==b.s?'<br>الجدول: '+fm(b.s):'');
  mk.style.display='block';mk.style.left=Math.max(0,Math.min(100,(v-G.min)/(G.max-G.min)*100))+'%';
  last=$('r'+b.s);last.classList.add('hi');last.scrollIntoView({block:'nearest'});corr();
 }
@@ -136,9 +141,9 @@ function corr(){
  if(a===null){d.textContent='حرّك الأزرار لزمن الجفاف وأقول لك كم تعدّل.';return;}
  if(curS===null){d.textContent='اكتب المايكرون فوق أول.';return;}
  var df=a-g;
- if(Math.abs(df)<=14){d.innerHTML='مضبوط. ثبّت على <em>'+curS+'</em>';return;}
+ if(Math.abs(df)<=14){d.innerHTML='مضبوط. ثبّت على <em>'+fm(curS)+'</em>';return;}
  var k=Math.max(1,Math.round(Math.abs(df)/G.sp)),ns=Math.max(G.a,Math.min(G.b,curS+(df>0?1:-1)*k*G.st));
- d.innerHTML=(df>0?'بطيء، خشّن ':'سريع، نعّم ')+k+' نقرة ← <em>'+ns+'</em> <button class="btn g" id="us" type="button" style="min-height:40px;padding:0 16px;font-size:14px;margin-inline-start:8px">استخدمه</button>';
+ d.innerHTML=(df>0?'بطيء، خشّن ':'سريع، نعّم ')+k+' نقرة ← <em>'+fm(ns)+'</em> <button class="btn g" id="us" type="button" style="min-height:40px;padding:0 16px;font-size:14px;margin-inline-start:8px">استخدمه</button>';
  $('us').onclick=function(){$('fs').value=ns;};
 }
 inp.addEventListener('input',go);
@@ -151,7 +156,7 @@ function renderR(){
   var d=document.createElement('div');d.className='rec';
   var g=document.createElement('button');g.type='button';g.className='go';
   var a=document.createElement('span');a.textContent=r.n;
-  var e=document.createElement('em');e.textContent=((r.g||'opus')===gk&&r.f?r.f:cs(r.m))+' · '+r.m+' µm';
+  var e=document.createElement('em');e.textContent=fm((r.g||'opus')===gk&&r.f?r.f:cs(r.m))+' · '+r.m+' µm';
   g.appendChild(a);g.appendChild(e);g.onclick=function(){inp.value=r.m;go();window.scrollTo({top:0,behavior:'smooth'});};
   var x=document.createElement('button');x.type='button';x.className='del';x.setAttribute('aria-label','حذف');x.textContent='×';
   x.onclick=function(){recs.splice(i,1);sv('opusRecipes',recs);renderR();};
@@ -159,7 +164,7 @@ function renderR(){
  });
 }
 $('sb').onclick=function(){var v=parseFloat(inp.value);if(isNaN(v)){inp.focus();window.scrollTo({top:0,behavior:'smooth'});return;}var f=parseFloat($('fs').value);recs.unshift({n:$('nm').value.trim()||'وصفة',m:v,f:isNaN(f)?null:f,g:gk});sv('opusRecipes',recs);renderR();$('nm').value='';};
-function setG(k){gk=k;G=GS[k];try{localStorage.setItem('opusG',k);}catch(e){}mkS();buildT();cal=ld(ck());$('ol').textContent=G.lab;$('g1').textContent=G.min+' ناعم';$('g2').textContent='خشن '+G.max;var z=$('zn');z.style.left=(480-G.min)/(G.max-G.min)*100+'%';z.style.width=290/(G.max-G.min)*100+'%';$('nt').textContent=G.note;[].forEach.call($('gs').children,function(c){c.classList.toggle('on',c.dataset.k===k);});info();go();renderR();}
+function setG(k){gk=k;G=GS[k];try{localStorage.setItem('opusG',k);}catch(e){}mkS();buildT();cal=ld(ck());$('ol').textContent=G.lab;$('gi').innerHTML=GI[k];$('g1').textContent=G.min+' ناعم';$('g2').textContent='خشن '+G.max;var z=$('zn');z.style.left=(480-G.min)/(G.max-G.min)*100+'%';z.style.width=290/(G.max-G.min)*100+'%';$('nt').textContent=G.note;[].forEach.call($('gs').children,function(c){c.classList.toggle('on',c.dataset.k===k);});info();go();renderR();}
 Object.keys(GS).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=k;b.textContent=GS[k].n;b.onclick=function(){setG(k);};$('gs').appendChild(b);});
 var q='opus';try{q=localStorage.getItem('opusG')||'opus';}catch(e){}
 setG(GS[q]?q:'opus');show();
