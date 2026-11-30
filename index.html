@@ -3,12 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Opus">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>محوّل Opus</title>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -51,9 +45,12 @@ h2{font-size:18px;margin:30px 4px 12px;font-weight:600}
 input.in{width:100%;min-height:54px;border-radius:18px;border:1px solid var(--line);background:var(--c2);color:var(--fg);font:500 17px 'Readex Pro',sans-serif;padding:0 16px}
 .sv{display:flex;gap:8px;margin-bottom:10px}.sv input{flex:1}
 .rec{display:flex;background:var(--card);border:1px solid var(--line);border-radius:22px;margin-bottom:8px;overflow:hidden}
+.rec .bag{flex:none;width:68px;border:0;border-inline-end:1px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center}
 .rec .go{flex:1;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;color:var(--fg);font:500 16px 'Readex Pro',sans-serif;padding:0 18px;cursor:pointer;text-align:start}
 .rec .go em{font-style:normal;color:var(--gold);font-size:14px;white-space:nowrap}
 .rec .del{width:54px;border:0;border-inline-start:1px solid var(--line);background:none;color:var(--mut);font-size:20px;cursor:pointer}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.sw button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}.sw button.on{outline:3px solid var(--fg);outline-offset:2px}.sw .au{width:auto;border-radius:999px;padding:0 16px;background:var(--gold);color:var(--ong);font:500 14px 'Readex Pro',sans-serif;border:0}.bg{flex:none;width:34px;height:42px}
+select.in{width:100%;min-height:54px;border-radius:18px;border:1px solid var(--line);background:var(--c2);color:var(--fg);font:500 16px 'Readex Pro',sans-serif;padding:0 12px}.sv select{flex:1;min-width:0}
 .empty{color:var(--mut);font-size:14px;line-height:1.8;margin:4px 4px}
 .wrap{max-height:52vh;overflow-y:auto;border-radius:24px;border:1px solid var(--line);background:var(--card)}
 table{width:100%;border-collapse:collapse}
@@ -98,7 +95,11 @@ small.nt{display:block;color:var(--mut);line-height:1.8;margin:16px 4px 0;font-s
 </div>
 
 <h2>وصفاتي</h2>
-<div class="sv"><input class="in" id="nm" type="text" placeholder="اسم الوصفة، مثال: سيدامو بومبي" aria-label="اسم الوصفة"><button class="btn" id="sb" type="button">حفظ</button></div>
+<div class="sv"><input class="in" id="nm" type="text" placeholder="اسم المحصول، مثال: سيدامو بومبي" aria-label="اسم المحصول"></div>
+<div class="sv"><input class="in" id="mr" type="text" placeholder="المحمصة" aria-label="المحمصة"><select class="in" id="mpr" aria-label="المعالجة"><option value="">المعالجة</option><option>طبيعية</option><option>مغسولة</option><option>هاني</option><option>تخمير لاهوائي</option></select></div>
+<label class="lb">لون الكيس</label>
+<div class="sw" id="sw"></div>
+<button class="btn" id="sb" type="button" style="width:100%;margin-bottom:12px">حفظ الوصفة</button>
 <div id="rl"></div>
 
 <h2>الجدول الأساسي</h2>
@@ -134,7 +135,7 @@ function go(){
  mk.style.display='block';mk.style.left=Math.max(0,Math.min(100,(v-G.min)/(G.max-G.min)*100))+'%';
  last=$('r'+b.s);last.classList.add('hi');last.scrollIntoView({block:'nearest'});corr();
 }
-function show(){['dt','tg'].forEach(function(k){var t=T[k];$(k+'m').textContent=t===null?'–':Math.floor(t/60);$(k+'s').textContent=t===null?'–':(t%60<10?'0':'')+t%60;});}
+function show(){['dt','tg'].forEach(function(k){var t=T[k]===null?T.tg:T[k];$(k+'m').textContent=t===null?'–':Math.floor(t/60);$(k+'s').textContent=t===null?'–':(t%60<10?'0':'')+t%60;});}
 [].forEach.call(document.querySelectorAll('.st button'),function(b){b.onclick=function(){var k=b.dataset.k,d=parseInt(b.dataset.d,10);if(T[k]===null)T[k]=T.tg;T[k]=Math.max(0,Math.min(900,T[k]+d));show();corr();};});
 function corr(){
  var d=$('dr'),a=T.dt,g=T.tg;
@@ -149,13 +150,17 @@ function corr(){
 inp.addEventListener('input',go);
 $('cb').onclick=function(){var v=parseFloat(inp.value),f=parseFloat($('fs').value);if(isNaN(v)){inp.focus();window.scrollTo({top:0,behavior:'smooth'});return;}if(isNaN(f)){$('fs').focus();return;}cal.push({m:v,f:f});if(cal.length>20)cal.shift();sv(ck(),cal);info();go();$('fs').value='';};
 $('rs').onclick=function(){cal=[];sv(ck(),cal);info();go();renderR();};
+var PAL=['#CFA84E','#4569A0','#44694F','#A96A52','#725C98','#C0935B','#607D8B','#262321','#A08865','#E3DFD8','#A33F3F','#C98A9C'],curC=null;
+function auto(n){var h=0;for(var j=0;j<n.length;j++)h=(h*31+n.charCodeAt(j))>>>0;return PAL[h%PAL.length];}
+function bag(c){return '<svg class="bg" viewBox="0 0 34 42" aria-hidden="true"><rect x="1" y="1" width="32" height="40" rx="7" fill="'+c+'"/><rect x="1" y="1" width="32" height="7" rx="3" fill="rgba(0,0,0,.2)"/><rect x="7" y="14" width="20" height="14" rx="3" fill="#FFFBF5"/><circle cx="17" cy="21" r="3" fill="'+c+'"/></svg>';}
+(function(){var w=$('sw'),au=document.createElement('button');function mark(x){[].forEach.call(w.children,function(e){e.classList.toggle('on',e===x);});}au.type='button';au.className='au on';au.textContent='تلقائي';au.onclick=function(){curC=null;mark(au);};w.appendChild(au);PAL.forEach(function(c){var b=document.createElement('button');b.type='button';b.style.background=c;b.setAttribute('aria-label',c);b.onclick=function(){curC=c;mark(b);};w.appendChild(b);});})();
 function renderR(){
  var rl=$('rl');rl.textContent='';
- if(!recs.length){var p=document.createElement('p');p.className='empty';p.textContent='ما فيه وصفات محفوظة. اكتب المايكرون، سمّ الوصفة، واضغط حفظ.';rl.appendChild(p);return;}
+ if(!recs.length){var p=document.createElement('p');p.className='empty';p.textContent='ما فيه وصفات محفوظة. اكتب المايكرون، سمّ المحصول، واضغط حفظ.';rl.appendChild(p);return;}
  recs.forEach(function(r,i){
   var d=document.createElement('div');d.className='rec';
   var g=document.createElement('button');g.type='button';g.className='go';
-  var a=document.createElement('span');a.textContent=r.n;
+  var a=document.createElement('span');a.style.cssText='display:flex;align-items:center;gap:12px';a.innerHTML=bag(r.c||auto(r.n));var tn=document.createElement('span');tn.textContent=r.n;if(r.r||r.p){var u=document.createElement('small');u.style.cssText='display:block;font-size:13px;color:var(--mut);font-weight:400;margin-top:2px';u.textContent=[r.r,r.p].filter(Boolean).join(' · ');tn.appendChild(u);}a.appendChild(tn);
   var e=document.createElement('em');e.textContent=fm((r.g||'opus')===gk&&r.f?r.f:cs(r.m))+' · '+r.m+' µm';
   g.appendChild(a);g.appendChild(e);g.onclick=function(){inp.value=r.m;go();window.scrollTo({top:0,behavior:'smooth'});};
   var x=document.createElement('button');x.type='button';x.className='del';x.setAttribute('aria-label','حذف');x.textContent='×';
@@ -163,8 +168,8 @@ function renderR(){
   d.appendChild(g);d.appendChild(x);rl.appendChild(d);
  });
 }
-$('sb').onclick=function(){var v=parseFloat(inp.value);if(isNaN(v)){inp.focus();window.scrollTo({top:0,behavior:'smooth'});return;}var f=parseFloat($('fs').value);recs.unshift({n:$('nm').value.trim()||'وصفة',m:v,f:isNaN(f)?null:f,g:gk});sv('opusRecipes',recs);renderR();$('nm').value='';};
-function setG(k){gk=k;G=GS[k];try{localStorage.setItem('opusG',k);}catch(e){}mkS();buildT();cal=ld(ck());$('ol').textContent=G.lab;$('gi').innerHTML=GI[k];$('g1').textContent=G.min+' ناعم';$('g2').textContent='خشن '+G.max;var z=$('zn');z.style.left=(480-G.min)/(G.max-G.min)*100+'%';z.style.width=290/(G.max-G.min)*100+'%';$('nt').textContent=G.note;[].forEach.call($('gs').children,function(c){c.classList.toggle('on',c.dataset.k===k);});info();go();renderR();}
+$('sb').onclick=function(){var v=parseFloat(inp.value);if(isNaN(v)){inp.focus();window.scrollTo({top:0,behavior:'smooth'});return;}var f=parseFloat($('fs').value);recs.unshift({n:$('nm').value.trim()||'وصفة',m:v,f:isNaN(f)?null:f,g:gk,c:curC,r:$('mr').value.trim(),p:$('mpr').value});sv('opusRecipes',recs);renderR();$('nm').value='';$('mr').value='';$('mpr').value='';};
+function setG(k){gk=k;G=GS[k];try{localStorage.setItem('opusG',k);}catch(e){}mkS();buildT();cal=ld(ck());$('ol').textContent=G.lab;$('gi').innerHTML=GI[k];var fe=$('fs');fe.min=G.a;fe.max=G.b;fe.step=G.st;fe.placeholder=String(near(619).s);fe.value='';$('g1').textContent=G.min+' ناعم';$('g2').textContent='خشن '+G.max;var z=$('zn');z.style.left=(480-G.min)/(G.max-G.min)*100+'%';z.style.width=290/(G.max-G.min)*100+'%';$('nt').textContent=G.note;[].forEach.call($('gs').children,function(c){c.classList.toggle('on',c.dataset.k===k);});info();go();renderR();}
 Object.keys(GS).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=k;b.textContent=GS[k].n;b.onclick=function(){setG(k);};$('gs').appendChild(b);});
 var q='opus';try{q=localStorage.getItem('opusG')||'opus';}catch(e){}
 setG(GS[q]?q:'opus');show();
