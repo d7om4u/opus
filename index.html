@@ -81,15 +81,18 @@ small.nt{display:block;color:var(--mut);line-height:1.8;margin:16px 4px 0;font-s
 <div class="chips" id="ch"></div>
 <div class="out"><div><div class="l" id="ol">اضبط على</div><div class="n" id="n">–</div></div><div class="r" id="r">اكتب رقم<br>أو اختر من الأعلى</div></div>
 <div class="gauge"><div class="zone" id="zn"></div><div class="mk" id="mk" style="display:none"></div></div>
-<div class="gl"><span id="g1">230 ناعم</span><span>نطاق V60</span><span id="g2">خشن 1160</span></div>
+<div class="gl"><span id="g1">230 ناعم</span><span id="gz">نطاق V60</span><span id="g2">خشن 1160</span></div>
 </div>
 
+<div class="card" style="margin-top:16px"><label class="lb">طريقة التحضير</label><div class="chips" id="mt"></div><div class="dr" id="mi" style="margin-top:12px"></div><button class="btn g" id="mst" type="button" style="width:100%">عبّي وصفة البداية</button></div>
+<div class="card" style="margin-top:16px"><label class="lb">البن</label><div class="g3"><select class="in" id="boa" aria-label="الأصل"><option value="">الأصل</option><option>إثيوبي</option><option>كولومبي</option><option>برازيلي</option><option>كيني</option><option>غواتيمالي</option><option>أخرى</option></select><select class="in" id="bpa" aria-label="المعالجة"><option value="">المعالجة</option><option>مجففة</option><option>مغسولة</option><option>هاني</option><option>تخمير لاهوائي</option></select><select class="in" id="bra" aria-label="التحميص"><option value="">التحميص</option><option>فاتح</option><option>متوسط</option><option>غامق</option></select></div><div class="dr" id="bh" style="margin:0"></div></div>
 </section>
 <section data-t="b" hidden>
 <h2>بعد الطحن: صحّح</h2>
 <p class="sub" id="curl"></p>
 <div class="card">
-<p class="tt">زمن جفاف السرير عندك</p>
+<button class="btn g" id="tmr" type="button" style="width:100%;margin-bottom:12px">ابدأ المؤقت</button>
+<p class="tt" id="tt1">زمن جفاف السرير عندك</p>
 <div class="two">
 <div class="st"><button type="button" data-k="dt" data-d="60">+</button><b id="dtm">–</b><button type="button" data-k="dt" data-d="-60">−</button></div>
 <div class="st"><button type="button" data-k="dt" data-d="5">+</button><b id="dts">–</b><button type="button" data-k="dt" data-d="-5">−</button></div>
@@ -101,6 +104,7 @@ small.nt{display:block;color:var(--mut);line-height:1.8;margin:16px 4px 0;font-s
 <div class="st"><button type="button" data-k="tg" data-d="5">+</button><b id="tgs">20</b><button type="button" data-k="tg" data-d="-5">−</button></div>
 </div>
 <div class="dr" id="dr">حرّك الأزرار لزمن الجفاف وأقول لك كم تعدّل.</div>
+<p class="tt">الطعم</p><div class="chips" id="ts"></div><div class="dr" id="tf" style="margin-top:12px">اختر الطعم وأقول لك وين تروح.</div>
 <label class="lb" for="fs">إعدادي النهائي (اللي طلع ممتاز)</label>
 <div class="sv"><input class="in" id="fs" type="number" step="0.25" min="1" max="11" inputmode="decimal" placeholder="5.25"><button class="btn" id="cb" type="button">سجّل</button></div>
 <div class="ci" id="ci"></div>
@@ -112,7 +116,8 @@ small.nt{display:block;color:var(--mut);line-height:1.8;margin:16px 4px 0;font-s
 <h2>وصفاتي</h2>
 <div class="sv"><input class="in" id="nm" type="text" placeholder="اسم المحصول، مثال: سيدامو بومبي" aria-label="اسم المحصول"></div>
 <div class="sv"><input class="in" id="mr" type="text" placeholder="المحمصة" aria-label="المحمصة"><select class="in" id="mpr" aria-label="المعالجة"><option value="">المعالجة</option><option>مجففة</option><option>مغسولة</option><option>هاني</option><option>تخمير لاهوائي</option></select></div>
-<div class="g3"><div><label class="lb" for="tm">حرارة الماء °C</label><input class="in" id="tm" type="number" inputmode="decimal"></div><div><label class="lb" for="cg">القهوة g</label><input class="in" id="cg" type="number" inputmode="decimal"></div><div><label class="lb" for="wm">الماء ml</label><input class="in" id="wm" type="number" inputmode="decimal"></div></div>
+<div class="sv"><select class="in" id="boc" aria-label="الأصل"><option value="">الأصل</option><option>إثيوبي</option><option>كولومبي</option><option>برازيلي</option><option>كيني</option><option>غواتيمالي</option><option>أخرى</option></select><select class="in" id="brc" aria-label="التحميص"><option value="">التحميص</option><option>فاتح</option><option>متوسط</option><option>غامق</option></select></div>
+<div class="g3"><div><label class="lb" for="tm">حرارة الماء °C</label><input class="in" id="tm" type="number" inputmode="decimal"></div><div><label class="lb" for="cg">القهوة g</label><input class="in" id="cg" type="number" inputmode="decimal"></div><div><label class="lb" for="wm" id="lwm">الماء ml</label><input class="in" id="wm" type="number" inputmode="decimal"></div></div>
 <div class="sv"><input class="in" id="nz" type="text" placeholder="ملاحظات (اختياري)" aria-label="ملاحظات"></div>
 <label class="lb">لون الكيس</label>
 <div class="sw" id="sw"></div>
@@ -134,8 +139,21 @@ function fm(s){return G.fm?G.fm(s):s;}
 var SV=function(b){return '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'+b+'</svg>';};
 var CM='<path d="M22 8h22"/><circle cx="46" cy="8" r="3"/><path d="M32 8v6"/><rect x="24" y="14" width="16" height="30" rx="4"/><path d="M24 24h16"/><rect x="22" y="44" width="20" height="14" rx="3"/>';
 var GI={opus:SV('<rect x="18" y="6" width="28" height="11" rx="3"/><rect x="13" y="17" width="38" height="26" rx="5"/><circle cx="32" cy="30" r="5"/><path d="M18 43h28v10a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z"/>'),cmd:SV(CM),red:SV(CM+'<circle cx="48" cy="52" r="4" fill="#D9482B" stroke="none"/>'),kp:SV('<path d="M18 7h26"/><circle cx="46" cy="7" r="3"/><path d="M32 7v5"/><rect x="21" y="12" width="22" height="9" rx="2"/><path d="M26 12v3M30 12v3M34 12v3M38 12v3"/><rect x="24" y="21" width="16" height="21" rx="3"/><rect x="21" y="42" width="22" height="16" rx="4"/>')};
-function mkS(){S=[];for(var v=G.a;v<=G.b+1e-9;v+=G.st){var s=Math.round(v*100)/100;S.push({s:s,m:Math.round(G.m0+(s-G.a)*G.mp)});}G.sp=0.645*G.st*G.mp;}
-function buildT(){var tb=$('tb');tb.textContent='';S.forEach(function(r){var tr=document.createElement('tr');tr.id='r'+r.s;if(r.m>=480&&r.m<=770)tr.className='v';tr.innerHTML='<td>'+fm(r.s)+'</td><td>'+r.m+'</td><td class="b"><div class="bar" style="width:'+Math.round((r.m-G.min)/(G.max-G.min)*100)+'%"></div></td>';tb.appendChild(tr);});}
+GS.mk4={t:'c40',n:'Comandante C40 MK4',lab:'اضبط على نقرة',a:0,b:36,st:1,mp:30,m0:0,min:0,max:1090,note:'تقريبي: كل نقرة ≈ 30 مايكرون من الصفر، والنطاق نحو 1090 مايكرون. تروسها Nitro Blade المخروطية (حسب وصف الشركة). جداول Honest Coffee Guide تعطي V60 بين 15 و25 نقرة والإسبريسو بين 7 و13، وهذا يطابق 30 مايكرون للنقرة. الصفر: افرغ المطحنة وشدّ لين تلمس الرحى وعدّ منها. قاعدة التصحيح تقريبية وتتحسن بالمعايرة.'};
+GS.mk4r={t:'c40',n:'Comandante C40 MK4 Red Clix',lab:'اضبط على نقرة',a:0,b:72,st:1,mp:15,m0:0,min:0,max:1090,note:'مع Red Clix كل نقرة ≈ 15 مايكرون (ضعف نقرات C40)، والصفر نفسه. الإسبريسو في الجداول بين 14 و27 نقرة. الأرقام تقريبية وتتحسن بالمعايرة.'};
+GI.mk4=GI.cmd;GI.mk4r=GI.red;
+var MT='v60',METH={v60:{n:'V60',chips:[480,595,619,680,770],zone:[480,770],tgt:140,tol:14,rate:0.645,step:5,t1:'زمن جفاف السرير عندك',wl:'الماء ml',start:620,temp:93,cg:15,wm:240,tip:'نطاق الطحن 480 – 770 µm. نقطة بداية: نسبة 1:16، حرارة 91 – 96°، وزمن 2:20 – 3:00.'},esp:{n:'إسبريسو',chips:[200,240,280,320,360],zone:[180,380],tgt:28,tol:3,rate:0.13,step:1,t1:'زمن الاستخلاص عندك (ثانية)',wl:'الناتج g',start:280,temp:93,cg:18,wm:36,tip:'نطاق الطحن 180 – 380 µm، وأفضل نقطة بداية 280 µm (منتصف النطاق). نسبة 1:2 (من 1:1.5 إلى 1:2.5)، حرارة 93°، وزمن 25 – 30 ثانية.'}};
+function M(){return METH[MT];}
+function mkChips(){var c=$('ch');c.textContent='';M().chips.forEach(function(v){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=v;b.onclick=function(){inp.value=v;go();};c.appendChild(b);});}
+function zoneUp(){var z=$('zn'),m=M(),lo=Math.max(m.zone[0],G.min),hi=Math.min(m.zone[1],G.max),sp=G.max-G.min;z.style.left=(lo-G.min)/sp*100+'%';z.style.width=Math.max(2,(hi-lo)/sp*100)+'%';$('gz').textContent='نطاق '+m.n;}
+function minfo(){var m=M(),h='<b>'+m.n+'</b><br>'+m.tip;if(MT==='esp'){if(G.min>m.zone[0]+20)h+='<br>تنبيه: أنعم إعداد في '+G.n+' نحو '+G.min+' µm، فالأنعم منه ما يوصله.';else if(G.st*G.mp>=25)h+='<br>تنبيه: نقرة '+G.n+' نحو '+(G.st*G.mp)+' µm والإسبريسو حساس، فـ Red Clix أدق.';}$('mi').innerHTML=h;}
+function setMeth(k){MT=k;G.sp=M().rate*G.st*G.mp;T.tg=M().tgt;T.dt=null;try{localStorage.setItem('opusM',k);}catch(e){}[].forEach.call($('mt').children,function(c){c.classList.toggle('on',c.dataset.k===k);});$('tt1').textContent=M().t1;$('lwm').textContent=M().wl;mkChips();buildT();zoneUp();minfo();show();go();}
+var PF={o:'',p:'',r:''};
+function setPF(o,p,r){PF.o=o;PF.p=p;PF.r=r;$('boa').value=o;$('boc').value=o;$('bpa').value=p;$('mpr').value=p;$('bra').value=r;$('brc').value=r;}
+function learn(){if(!PF.o&&!PF.p)return null;var a=recs.filter(function(r){return (r.mt||'v60')===MT&&(r.g||'opus')===gk&&r.f&&(r.o||'')===PF.o&&(r.p||'')===PF.p&&(!PF.r||(r.rl||'')===PF.r);});if(!a.length)return null;var t=0;a.forEach(function(r){t+=r.f-cs(r.m);});return {d:t/a.length,n:a.length};}
+function bhint(){var h=[];if(PF.r==='فاتح')h.push('الفاتح غالبًا يحتاج طحنة أنعم.');if(PF.r==='غامق')h.push('الغامق غالبًا يحتاج طحنة أخشن.');var L=learn();if(L&&curS!==null){var sg=Math.max(G.a,Math.min(G.b,Math.round((curS+L.d)/G.st)*G.st));h.push('من وصفاتك السابقة لهذا البن ('+L.n+'): ابدأ من <em>'+fm(sg)+'</em>');}else if(PF.o||PF.p){h.push('ما عندي وصفات سابقة لهذا البن. المصادر تختلف في اتجاه الأصل والمعالجة، فاحفظ إعدادك النهائي وأتعلّم منه.');}else{h.push('اختر البن وأعطيك ملاحظة. كل وصفة تحفظها مع إعدادك النهائي تعلّمني.');}$('bh').innerHTML=h.join('<br>');}
+function mkS(){S=[];for(var v=G.a;v<=G.b+1e-9;v+=G.st){var s=Math.round(v*100)/100;S.push({s:s,m:Math.round(G.m0+(s-G.a)*G.mp)});}G.sp=M().rate*G.st*G.mp;}
+function buildT(){var tb=$('tb');tb.textContent='';S.forEach(function(r){var tr=document.createElement('tr');tr.id='r'+r.s;if(r.m>=M().zone[0]&&r.m<=M().zone[1])tr.className='v';tr.innerHTML='<td>'+fm(r.s)+'</td><td>'+r.m+'</td><td class="b"><div class="bar" style="width:'+Math.round((r.m-G.min)/(G.max-G.min)*100)+'%"></div></td>';tb.appendChild(tr);});}
 function ck(){return gk==='opus'?'opusCal':'cal_'+gk;}
 function near(v){var b=S[0];S.forEach(function(x){if(Math.abs(x.m-v)<Math.abs(b.m-v))b=x;});return b;}
 function ld(k){try{return JSON.parse(localStorage.getItem(k)||'[]');}catch(e){return [];}}
@@ -144,7 +162,7 @@ var cal=ld('opusCal'),recs=ld('opusRecipes'),inp=$('m'),last=null,curS=null,T={d
 function off(){var a=cal.slice(-6);if(!a.length)return 0;var t=0;a.forEach(function(c){t+=c.f-near(c.m).s;});return t/a.length;}
 function cs(v){var x=near(v).s+off();return Math.max(G.a,Math.min(G.b,Math.round(x/G.st)*G.st));}
 
-[480,595,619,680,770].forEach(function(v){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=v;b.onclick=function(){inp.value=v;go();};$('ch').appendChild(b);});
+
 function info(){var o=off();$('ci').textContent=cal.length?('معايرتك: '+(o>=0?'+':'')+(Math.round(o*100)/100)+' رقم عن الجدول، من '+cal.length+' تسجيل'):'ما فيه معايرة بعد، الأرقام من الجدول الأساسي.';}
 function go(){
  if(last){last.classList.remove('hi');last=null;}
@@ -157,13 +175,13 @@ function go(){
  last=$('r'+b.s);last.classList.add('hi');last.scrollIntoView({block:'nearest'});corr();
 }
 function show(){['dt','tg'].forEach(function(k){var t=T[k]===null?T.tg:T[k];$(k+'m').textContent=t===null?'–':Math.floor(t/60);$(k+'s').textContent=t===null?'–':(t%60<10?'0':'')+t%60;});}
-[].forEach.call(document.querySelectorAll('.st button'),function(b){b.onclick=function(){var k=b.dataset.k,d=parseInt(b.dataset.d,10);if(T[k]===null)T[k]=T.tg;T[k]=Math.max(0,Math.min(900,T[k]+d));show();corr();};});
-function corr(){
+[].forEach.call(document.querySelectorAll('.st button'),function(b){b.onclick=function(){var k=b.dataset.k,d=parseInt(b.dataset.d,10);if(Math.abs(d)===5)d=d/5*M().step;if(T[k]===null)T[k]=T.tg;T[k]=Math.max(0,Math.min(900,T[k]+d));show();corr();};});
+function corr(){bhint();
  var d=$('dr'),a=T.dt,g=T.tg;
  if(a===null){d.textContent='حرّك الأزرار لزمن الجفاف وأقول لك كم تعدّل.';return;}
  if(curS===null){d.textContent='اكتب المايكرون في تبويب محوّل أول.';return;}
  var df=a-g;
- if(Math.abs(df)<=14){d.innerHTML='مضبوط. ثبّت على <em>'+fm(curS)+'</em>';return;}
+ if(Math.abs(df)<=M().tol){d.innerHTML='مضبوط. ثبّت على <em>'+fm(curS)+'</em>';return;}
  var k=Math.max(1,Math.round(Math.abs(df)/G.sp)),ns=Math.max(G.a,Math.min(G.b,curS+(df>0?1:-1)*k*G.st));
  d.innerHTML=(df>0?'بطيء، خشّن ':'سريع، نعّم ')+k+' نقرة ← <em>'+fm(ns)+'</em> <button class="btn g" id="us" type="button" style="min-height:40px;padding:0 16px;font-size:14px;margin-inline-start:8px">استخدمه</button>';
  $('us').onclick=function(){$('fs').value=ns;};
@@ -175,22 +193,22 @@ var PAL=['#CFA84E','#4569A0','#44694F','#A96A52','#725C98','#C0935B','#607D8B','
 function auto(n){var h=0;for(var j=0;j<n.length;j++)h=(h*31+n.charCodeAt(j))>>>0;return PAL[h%PAL.length];}
 function bag(c){return '<svg class="bg" viewBox="0 0 34 42" aria-hidden="true"><rect x="1" y="1" width="32" height="40" rx="7" fill="'+c+'"/><rect x="1" y="1" width="32" height="7" rx="3" fill="rgba(0,0,0,.2)"/><rect x="7" y="14" width="20" height="14" rx="3" fill="#FFFBF5"/><circle cx="17" cy="21" r="3" fill="'+c+'"/></svg>';}
 (function(){var w=$('sw'),au=document.createElement('button');function mark(x){[].forEach.call(w.children,function(e){e.classList.toggle('on',e===x);});}au.type='button';au.className='au on';au.textContent='تلقائي';au.onclick=function(){curC=null;mark(au);};w.appendChild(au);PAL.forEach(function(c){var b=document.createElement('button');b.type='button';b.style.background=c;b.setAttribute('aria-label',c);b.onclick=function(){curC=c;mark(b);};w.appendChild(b);});})();
-function renderR(){
+function renderR(){bhint();
  var rl=$('rl');rl.textContent='';
  if(!recs.length){var p=document.createElement('p');p.className='empty';p.textContent='ما فيه وصفات محفوظة. اكتب المايكرون، سمّ المحصول، واضغط حفظ.';rl.appendChild(p);return;}
  recs.forEach(function(r,i){
   var d=document.createElement('div');d.className='rec';
   var g=document.createElement('button');g.type='button';g.className='go';
-  var a=document.createElement('span');a.style.cssText='display:flex;align-items:center;gap:12px';a.innerHTML=bag(r.c||auto(r.n));var tn=document.createElement('span');tn.textContent=r.n;var pr=[r.r,r.p,r.t?r.t+'°':'',(r.cf&&r.w)?r.cf+'g : '+r.w+'ml (1:'+(Math.round(r.w/r.cf*10)/10)+')':''].filter(Boolean);if(pr.length||r.nz){var u=document.createElement('small');u.style.cssText='display:block;font-size:13px;color:var(--mut);font-weight:400;margin-top:2px;line-height:1.6';u.textContent=pr.join(' · ')+(r.nz?(pr.length?' — ':'')+r.nz:'');tn.appendChild(u);}a.appendChild(tn);
+  var a=document.createElement('span');a.style.cssText='display:flex;align-items:center;gap:12px';a.innerHTML=bag(r.c||auto(r.n));var tn=document.createElement('span');tn.textContent=r.n;var pr=[METH[r.mt||'v60'].n,r.r,r.o,r.p,r.rl,r.t?r.t+'°':'',(r.cf&&r.w)?r.cf+'g : '+r.w+'ml (1:'+(Math.round(r.w/r.cf*10)/10)+')':''].filter(Boolean);if(pr.length||r.nz){var u=document.createElement('small');u.style.cssText='display:block;font-size:13px;color:var(--mut);font-weight:400;margin-top:2px;line-height:1.6';u.textContent=pr.join(' · ')+(r.nz?(pr.length?' — ':'')+r.nz:'');tn.appendChild(u);}a.appendChild(tn);
   var e=document.createElement('em');e.textContent=fm((r.g||'opus')===gk&&r.f?r.f:cs(r.m))+' · '+r.m+' µm';
-  g.appendChild(a);g.appendChild(e);g.onclick=function(){inp.value=r.m;go();tab('a');};
+  g.appendChild(a);g.appendChild(e);g.onclick=function(){var k=r.mt||'v60';if(k!==MT)setMeth(k);setPF(r.o||'',r.p||'',r.rl||'');inp.value=r.m;go();tab('a');};
   var x=document.createElement('button');x.type='button';x.className='del';x.setAttribute('aria-label','حذف');x.textContent='×';
   x.onclick=function(){recs.splice(i,1);sv('opusRecipes',recs);renderR();};
   d.appendChild(g);d.appendChild(x);rl.appendChild(d);
  });
 }
-$('sb').onclick=function(){var v=parseFloat(inp.value);if(isNaN(v)){tab('a');inp.focus();window.scrollTo({top:0,behavior:'smooth'});return;}var f=parseFloat($('fs').value);recs.unshift({n:$('nm').value.trim()||'وصفة',m:v,f:isNaN(f)?null:f,g:gk,c:curC,r:$('mr').value.trim(),p:$('mpr').value,t:parseFloat($('tm').value)||null,cf:parseFloat($('cg').value)||null,w:parseFloat($('wm').value)||null,nz:$('nz').value.trim()});sv('opusRecipes',recs);renderR();['nm','mr','mpr','tm','cg','wm','nz'].forEach(function(i){$(i).value='';});};
-function setG(k){gk=k;G=GS[k];try{localStorage.setItem('opusG',k);}catch(e){}mkS();buildT();cal=ld(ck());$('ol').textContent=G.lab;$('gi').innerHTML=GI[k];var fe=$('fs');fe.min=G.a;fe.max=G.b;fe.step=G.st;fe.placeholder='';fe.value='';$('g1').textContent=G.min+' ناعم';$('g2').textContent='خشن '+G.max;var z=$('zn');z.style.left=(480-G.min)/(G.max-G.min)*100+'%';z.style.width=290/(G.max-G.min)*100+'%';$('nt').textContent=G.note;[].forEach.call($('gs').children,function(c){c.classList.toggle('on',c.dataset.k===k);});info();go();renderR();}
+$('sb').onclick=function(){var v=parseFloat(inp.value);if(isNaN(v)){tab('a');inp.focus();window.scrollTo({top:0,behavior:'smooth'});return;}var f=parseFloat($('fs').value);recs.unshift({mt:MT,n:$('nm').value.trim()||'وصفة',m:v,f:isNaN(f)?null:f,g:gk,c:curC,r:$('mr').value.trim(),p:$('mpr').value,o:$('boc').value,rl:$('brc').value,t:parseFloat($('tm').value)||null,cf:parseFloat($('cg').value)||null,w:parseFloat($('wm').value)||null,nz:$('nz').value.trim()});sv('opusRecipes',recs);renderR();['nm','mr','tm','cg','wm','nz'].forEach(function(i){$(i).value='';});};
+function setG(k){gk=k;G=GS[k];try{localStorage.setItem('opusG',k);}catch(e){}mkS();buildT();cal=ld(ck());$('ol').textContent=G.lab;$('gi').innerHTML=GI[k];var fe=$('fs');fe.min=G.a;fe.max=G.b;fe.step=G.st;fe.placeholder='';fe.value='';$('g1').textContent=G.min+' ناعم';$('g2').textContent='خشن '+G.max;zoneUp();mkChips();minfo();$('nt').textContent=G.note;[].forEach.call($('gs').children,function(c){c.classList.toggle('on',c.dataset.k===k);});info();go();renderR();}
 Object.keys(GS).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=k;b.textContent=GS[k].n;b.onclick=function(){setG(k);};$('gs').appendChild(b);});
 var q='opus';try{q=localStorage.getItem('opusG')||'opus';}catch(e){}
 setG(GS[q]?q:'opus');show();
@@ -198,6 +216,14 @@ var TS=document.querySelectorAll('section[data-t]'),TB=document.querySelectorAll
 function tab(k){[].forEach.call(TS,function(x){x.hidden=x.dataset.t!==k;});[].forEach.call(TB,function(b){b.classList.toggle('on',b.dataset.t===k);});window.scrollTo(0,0);}
 [].forEach.call(TB,function(b){b.onclick=function(){tab(b.dataset.t);};});
 tab('a');
+Object.keys(METH).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=k;b.textContent=METH[k].n;b.onclick=function(){setMeth(k);};$('mt').appendChild(b);});
+$('mst').onclick=function(){var m=M();inp.value=m.start;$('tm').value=m.temp;$('cg').value=m.cg;$('wm').value=m.wm;go();};
+[['حامض','s'],['مرّ','b'],['متوازن','o']].forEach(function(a){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=a[0];b.onclick=function(){var tf=$('tf');if(curS===null){tf.textContent='اكتب المايكرون في تبويب محوّل أول.';return;}if(a[1]==='o'){tf.innerHTML='ممتاز. ثبّت على <em>'+fm(curS)+'</em>';return;}var n=Math.max(1,Math.round(20/(G.st*G.mp))),ns=Math.max(G.a,Math.min(G.b,curS+(a[1]==='s'?-1:1)*n*G.st));tf.innerHTML=(a[1]==='s'?'حامض: استخلاص ناقص، نعّم ':'مرّ: استخلاص زايد، خشّن ')+n+' نقرة ← <em>'+fm(ns)+'</em> <button class="btn g" id="us2" type="button" style="min-height:40px;padding:0 16px;font-size:14px;margin-inline-start:8px">استخدمه</button>';$('us2').onclick=function(){$('fs').value=ns;};};$('ts').appendChild(b);});
+var tI=null,t0=0;$('tmr').onclick=function(){var b=$('tmr');if(tI===null){t0=Date.now();b.textContent='أوقف: 0 ث';tI=setInterval(function(){b.textContent='أوقف: '+Math.floor((Date.now()-t0)/1000)+' ث';},250);}else{clearInterval(tI);tI=null;T.dt=Math.max(0,Math.min(900,Math.round((Date.now()-t0)/1000)));b.textContent='ابدأ المؤقت';show();corr();}};
+var qm='v60';try{qm=localStorage.getItem('opusM')||'v60';}catch(e){}
+setMeth(METH[qm]?qm:'v60');
+[['boa','boc','o'],['bpa','mpr','p'],['bra','brc','r']].forEach(function(a){function f(src,dst){return function(){PF[a[2]]=$(src).value;$(dst).value=PF[a[2]];bhint();};}$(a[0]).onchange=f(a[0],a[1]);$(a[1]).onchange=f(a[1],a[0]);});
+bhint();
 var SUN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
 try{var st=localStorage.getItem('opusTheme');if(st)document.documentElement.setAttribute('data-theme',st);}catch(e){}
 function curTheme(){var t=document.documentElement.getAttribute('data-theme');if(t)return t;return window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}
